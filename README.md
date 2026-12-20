@@ -5,6 +5,7 @@ A small full-stack expense tracker. Log expenses, search and filter them, see to
 > Built for the Frigga Cloud Labs Software Developer Intern assessment.
 
 **Repository:** https://github.com/vivekjadhav23/spendwise
+**Demo video:** `<ADD LINK>`
 
 ## Problem it solves
 People lose track of where small daily spends go. SpendWise gives a fast way to record each expense, an instant view of totals per category for any date range, and a CSV export for use in a spreadsheet.
@@ -110,10 +111,9 @@ The first run downloads a MongoDB binary for `mongodb-memory-server`; no real da
 Covered: create, validation errors (missing title, negative amount, bad category, malformed JSON), list ordering, filters and search, summary totals, partial update, delete and 404, malformed id, unknown route, and CSV export (filters applied, empty result, commas and quotes in titles, formula-prefix neutralisation).
 
 ## Screenshots
-| | |
-|---|---|
-| ![Home](docs/app-home.png) | ![Filters and CSV export](docs/app-filters.png) |
-| ![Edit expense](docs/app-edit.png) | ![Code0 Git Tree](docs/code0-gittree.png) |
+App screenshots: `<ADD: take 2-3 of the running app and save them in docs/, then link them here, or delete this line>`
+
+Code0 usage screenshots are shown inside the "AI development experience" section below. All images are in the `docs/` folder.
 
 ## Known limitations
 - **No authentication or per-user access control.** All expenses share one list, so the API must not be exposed to untrusted clients. (Raised by the Code0 Security Reviewer; deliberately out of scope for this demo.)
@@ -133,25 +133,45 @@ I used the CodeZero (Code0) VS Code extension with **GitHub Copilot** as the pro
 - **What I verified myself:** `<EDIT: e.g. read each file and confirmed the trace; confirmed the saved document with createdAt/updatedAt in Atlas>`
 - **Outcome:** I can explain the full request flow and where validation and error handling happen.
 
+![Provider error and my prompt](docs/Screenshot_2026-12-20_192518.png)
+![Code0 trace of the create flow](docs/Screenshot_2026-12-20_192846.png)
+
 ### 2. Filtered CSV export, built from an approved plan
-- **Asked:** /plan Add a CSV export feature. Backend: GET /api/expenses/export that returns the expenses matching the same filters (search, category, from, to) as a downloadable CSV with columns title, amount, category, date, note. Frontend: a "Download CSV" button next to the filters that exports the currently filtered list. Follow the existing structure.
+- **Asked:** `<EDIT: paste your actual prompt>`
 - **How Code0 helped:** Wrote a 2-task plan (backend CSV endpoint, frontend download) with the commands it was allowed to run (`npm --prefix server test`, `npm --prefix client run build`). I read and approved it. Code0 then added `GET /api/expenses/export`, which reuses the existing filters, and a "Download CSV" link beside the filters. Its own checks: backend tests passed, client production build succeeded.
-- **What I verified myself:** `downloaded with and without filters; opened a file with a title containing a comma and quotes; tried an empty result; checked /export is declared before /:id; reviewed the diff>`
+- **What I verified myself:** `<EDIT: e.g. downloaded with and without filters; opened a file with a title containing a comma and quotes; tried an empty result; checked /export is declared before /:id; reviewed the diff>`
 - **Outcome:** Working export that matches the on-screen filters. `<EDIT: anything you fixed or changed>`
+
+![Approved plan, tasks 2/2 and implementation summary](docs/Screenshot_2026-12-20_193642.png)
 
 ### 3. Tests for the export (Test Writer)
 - **Asked:** "Write Jest/Supertest tests for GET /api/expenses/export: filters applied, empty result, and a title containing commas and quotes."
 - **How Code0 helped:** Added three test cases (filter matching, header-only CSV for an empty result, escaping of commas and quotes) and ran the suite.
-- **What I verified myself:** `ran npm test myself; temporarily broke the escaping and confirmed a test failed, then restored it>`
+- **What I verified myself:** `<EDIT: e.g. ran npm test myself; temporarily broke the escaping and confirmed a test failed, then restored it>`
 - **Outcome:** Export behaviour is covered by regression tests.
+
+![Test Writer prompt and result](docs/Screenshot_2026-12-20_193642.png)
 
 ### 4. Security review and fix (Security Reviewer)
 - **Asked:** "Review the server for security problems and rate each finding."
 - **How Code0 helped:** The reviewer ran read-only and reported two findings: **High**: no authentication or authorization on any route; **Medium**: CSV formula injection, since titles or notes starting with `=`, `+`, `-` or `@` can execute in spreadsheet software. It did not run a dependency scan.
 - **Accepted: CSV formula injection.** I then asked Code0: "Neutralize CSV formula injection in the export: for title and note cells that start with =, +, -, @, tab or carriage return, prefix a single quote. Do not change amount or date. Add a regression test." It changed the export and added a regression test covering all six prefixes; the suite then passed (16 tests).
 - **Rejected for this task: authentication.** It is out of scope for a single-user demo, so it is documented under Known limitations.
-- **What I verified myself:** `exported a row titled "=1+1" and opened it in Excel (shows as text, not 2); confirmed amount/date columns unchanged; ran npm test; ran npm audit and noted results>`
+- **What I verified myself:** `<EDIT: e.g. exported a row titled "=1+1" and opened it in Excel (shows as text, not 2); confirmed amount/date columns unchanged; ran npm test; ran npm audit and noted results>`
 - **Outcome:** One finding fixed and tested, one consciously deferred and documented.
 
+![Security Reviewer running](docs/Screenshot_2026-12-20_193846.png)
+![Security Reviewer findings](docs/Screenshot_2026-12-20_193924.png)
+![Formula injection fix and 16 passing tests](docs/Screenshot_2026-12-20_194229.png)
+
 ### Evidence
-Screenshots in `docs/`: `code0-trace.png`, `code0-plan-and-tests.png`, `code0-security.png`, `code0-formula-fix.png`, `code0-gittree.png`. Code0 also made its commits on its own branch (visible in the Git Tree and `git log`).
+Screenshots are in `docs/` under their original names:
+- `Screenshot_2026-12-20_192518.png`: first chat attempt (Copilot sign-in error) and my trace prompt
+- `Screenshot_2026-12-20_192846.png`: Code0's 8-step trace
+- `Screenshot_2026-12-20_193642.png`: approved plan (tasks 2/2), CSV implementation summary, Test Writer request and result
+- `Screenshot_2026-12-20_193846.png`: Security Reviewer agent running in the background
+- `Screenshot_2026-12-20_193924.png`: Security Reviewer findings
+- `Screenshot_2026-12-20_194229.png`: formula-injection fix with 16 passing tests
+- `Screenshot_2026-12-20_194430.png`: Code0 Git Tree showing the commit on its branch
+
+![Code0 Git Tree](docs/Screenshot_2026-12-20_194430.png)
