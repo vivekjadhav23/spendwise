@@ -75,7 +75,7 @@ export default function App() {
       <div className="grid">
         <ExpenseForm editing={editing} onSubmit={handleSubmit} onCancel={() => setEditing(null)} />
         <div className="col">
-          <Filters filters={filters} onChange={setFilters} />
+          <Filters filters={filters} onChange={setFilters} exportUrl={api.getExportUrl(filters)} />
           {loading ? (
             <p className="panel empty" aria-busy="true">Loading expenses…</p>
           ) : (

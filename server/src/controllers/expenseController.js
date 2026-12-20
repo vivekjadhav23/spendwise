@@ -17,9 +17,31 @@ function buildFilter({ category, from, to, search }) {
   return filter;
 }
 
+const csvCell = (value) => `"${String(value ?? '').replace(/"/g, '""')}"`;
+
 exports.list = wrap(async (req, res) => {
   const expenses = await Expense.find(buildFilter(req.query)).sort({ date: -1, createdAt: -1 });
   res.json(expenses);
+});
+
+exports.exportCsv = wrap(async (req, res) => {
+  const expenses = await Expense.find(buildFilter(req.query)).sort({ date: -1, createdAt: -1 });
+  const rows = [
+    ['title', 'amount', 'category', 'date', 'note'],
+    ...expenses.map((expense) => [
+      expense.title,
+      expense.amount,
+      expense.category,
+      expense.date.toISOString().slice(0, 10),
+      expense.note,
+    ]),
+  ];
+  const csv = rows.map((row) => row.map(csvCell).join(',')).join('\r\n');
+
+  res
+    .type('text/csv')
+    .attachment('expenses.csv')
+    .send(csv);
 });
 
 exports.summary = wrap(async (req, res) => {

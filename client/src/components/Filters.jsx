@@ -1,6 +1,6 @@
 import { CATEGORIES } from '../constants.js';
 
-export default function Filters({ filters, onChange }) {
+export default function Filters({ filters, onChange, exportUrl }) {
   const set = (field) => (e) => onChange({ ...filters, [field]: e.target.value });
   return (
     <div className="panel filters">
@@ -20,6 +20,7 @@ export default function Filters({ filters, onChange }) {
       <button className="btn" onClick={() => onChange({ search: '', category: '', from: '', to: '' })}>
         Clear filters
       </button>
+      <a className="btn" href={exportUrl}>Download CSV</a>
     </div>
   );
 }

@@ -73,6 +73,45 @@ describe('GET /api/expenses', () => {
     expect(bySearch.body).toHaveLength(1);
   });
 
+  it('exports only expenses matching the filters', async () => {
+    const res = await request(app)
+      .get('/api/expenses/export?category=Food&from=2026-12-01&to=2026-12-31&search=lunch');
+
+    expect(res.status).toBe(200);
+    expect(res.text).toBe([
+      '"title","amount","category","date","note"',
+      '"Lunch","100","Food","2026-12-01",""',
+    ].join('\r\n'));
+  });
+
+  it('exports only the CSV header when no expenses match', async () => {
+    const res = await request(app).get('/api/expenses/export?search=not-found');
+
+    expect(res.status).toBe(200);
+    expect(res.text).toBe('"title","amount","category","date","note"');
+  });
+
+  it('escapes commas and quotes in an expense title', async () => {
+    await Expense.create({
+      title: 'Coffee, "large"',
+      amount: 12.5,
+      category: 'Food',
+      date: '2026-12-03',
+      note: 'With oat milk',
+    });
+
+    const res = await request(app)
+      .get('/api/expenses/export?category=Food&from=2026-12-01&to=2026-12-31&search=coffee');
+
+    expect(res.status).toBe(200);
+    expect(res.headers['content-type']).toMatch(/text\/csv/);
+    expect(res.headers['content-disposition']).toMatch(/attachment; filename="expenses\.csv"/);
+    expect(res.text).toBe([
+      '"title","amount","category","date","note"',
+      '"Coffee, ""large""","12.5","Food","2026-12-03","With oat milk"',
+    ].join('\r\n'));
+  });
+
   it('rejects an invalid category filter', async () => {
     const res = await request(app).get('/api/expenses?category=Bogus');
     expect(res.status).toBe(400);

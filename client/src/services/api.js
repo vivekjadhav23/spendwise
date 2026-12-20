@@ -27,6 +27,7 @@ const toQuery = (filters) => {
 
 export const getExpenses = (filters = {}) => request(toQuery(filters));
 export const getSummary = (filters = {}) => request(`/summary${toQuery(filters)}`);
+export const getExportUrl = (filters = {}) => `${BASE}/export${toQuery(filters)}`;
 export const createExpense = (body) => request('', { method: 'POST', body: JSON.stringify(body) });
 export const updateExpense = (id, body) => request(`/${id}`, { method: 'PUT', body: JSON.stringify(body) });
 export const deleteExpense = (id) => request(`/${id}`, { method: 'DELETE' });
