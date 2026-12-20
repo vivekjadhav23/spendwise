@@ -1,0 +1,74 @@
+:root {
+  --bg: #e9edf2;
+  --panel: #ffffff;
+  --ink: #17202b;
+  --muted: #5d6b7a;
+  --line: #cfd7e0;
+  --accent: #0f6b62;
+  --accent-ink: #ffffff;
+  --danger: #b42318;
+  --danger-bg: #fdeceb;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: 'IBM Plex Sans', system-ui, sans-serif; line-height: 1.5;
+}
+.shell { max-width: 1080px; margin: 0 auto; padding: 32px 20px 64px; }
+header h1 { font-family: 'Fraunces', Georgia, serif; font-size: 2.4rem; margin: 0; letter-spacing: -0.01em; }
+header p { margin: 4px 0 24px; color: var(--muted); }
+h2 { font-family: 'Fraunces', Georgia, serif; margin: 0 0 12px; font-size: 1.3rem; }
+
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 18px; margin-bottom: 16px; }
+.grid { display: grid; grid-template-columns: 340px 1fr; gap: 20px; align-items: start; }
+@media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+
+label { display: flex; flex-direction: column; gap: 4px; font-size: 0.9rem; font-weight: 500; margin-bottom: 12px; }
+input, select, textarea {
+  font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 4px; background: #fff; color: var(--ink);
+}
+input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field-error { color: var(--danger); font-size: 0.82rem; font-weight: 400; }
+
+.btn { font: inherit; padding: 8px 14px; border: 1px solid var(--line); background: #fff; border-radius: 4px; cursor: pointer; }
+.btn:hover { background: #f3f6f9; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn.primary:hover { background: #0b564f; }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn.small { padding: 4px 10px; font-size: 0.85rem; }
+.btn.danger { color: var(--danger); border-color: #e8b4b0; }
+.btn.danger:hover { background: var(--danger-bg); }
+.actions { display: flex; gap: 8px; }
+.link { background: none; border: 0; color: inherit; text-decoration: underline; cursor: pointer; font: inherit; }
+
+.banner.error { background: var(--danger-bg); color: var(--danger); border: 1px solid #e8b4b0; padding: 10px 14px; border-radius: 4px; }
+
+.summary { display: grid; grid-template-columns: 220px 1fr; gap: 28px; align-items: center; }
+@media (max-width: 640px) { .summary { grid-template-columns: 1fr; } }
+.total { display: flex; flex-direction: column; }
+.total-label, .total-count { color: var(--muted); font-size: 0.9rem; }
+.total-value { font-family: 'Fraunces', Georgia, serif; font-size: 2.2rem; line-height: 1.15; }
+.bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.bars li { display: grid; grid-template-columns: 90px 1fr 110px; gap: 10px; align-items: center; font-size: 0.9rem; }
+.bar-track { background: #e4eaf0; height: 10px; border-radius: 2px; overflow: hidden; }
+.bar-fill { display: block; height: 100%; background: var(--accent); transition: width 0.3s ease; }
+.bar-amt { text-align: right; font-variant-numeric: tabular-nums; }
+
+.filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.filters input[type='search'] { flex: 1 1 160px; }
+.inline { flex-direction: row; align-items: center; margin: 0; gap: 6px; }
+
+.list { list-style: none; margin: 0 0 16px; padding: 0; }
+.list li { display: grid; grid-template-columns: 1fr auto auto auto; gap: 14px; align-items: center; padding: 12px 18px; border-bottom: 1px solid var(--line); }
+.list li:last-child { border-bottom: 0; }
+.item-main { display: flex; flex-direction: column; min-width: 0; }
+.item-main .muted { font-size: 0.85rem; overflow-wrap: anywhere; }
+.tag { font-size: 0.8rem; border: 1px solid var(--line); border-radius: 3px; padding: 2px 8px; color: var(--muted); }
+.amount { font-weight: 600; font-variant-numeric: tabular-nums; }
+.item-actions { display: flex; gap: 6px; }
+@media (max-width: 640px) { .list li { grid-template-columns: 1fr auto; } .tag { justify-self: start; } }
+.muted { color: var(--muted); }
+.empty { color: var(--muted); }
