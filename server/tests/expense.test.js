@@ -112,6 +112,24 @@ describe('GET /api/expenses', () => {
     ].join('\r\n'));
   });
 
+  it('neutralizes formula prefixes in titles and notes without changing amount or date', async () => {
+    const prefixes = ['=', '+', '-', '@', '\t', '\r'];
+    await Expense.collection.insertMany(prefixes.map((prefix) => ({
+      title: `${prefix}title`,
+      amount: 10,
+      category: 'Other',
+      date: new Date('2026-12-01T00:00:00.000Z'),
+      note: `${prefix}note`,
+    })));
+
+    const res = await request(app).get('/api/expenses/export');
+    const lines = res.text.split('\r\n');
+
+    for (const prefix of prefixes) {
+      expect(lines).toContain(`"'${prefix}title","10","Other","2026-12-01","'${prefix}note"`);
+    }
+  });
+
   it('rejects an invalid category filter', async () => {
     const res = await request(app).get('/api/expenses?category=Bogus');
     expect(res.status).toBe(400);

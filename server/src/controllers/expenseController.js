@@ -18,6 +18,10 @@ function buildFilter({ category, from, to, search }) {
 }
 
 const csvCell = (value) => `"${String(value ?? '').replace(/"/g, '""')}"`;
+const safeCsvText = (value) => {
+  const text = String(value ?? '');
+  return /^[=+\-@\t\r]/.test(text) ? `'${text}` : text;
+};
 
 exports.list = wrap(async (req, res) => {
   const expenses = await Expense.find(buildFilter(req.query)).sort({ date: -1, createdAt: -1 });
@@ -29,11 +33,11 @@ exports.exportCsv = wrap(async (req, res) => {
   const rows = [
     ['title', 'amount', 'category', 'date', 'note'],
     ...expenses.map((expense) => [
-      expense.title,
+      safeCsvText(expense.title),
       expense.amount,
       expense.category,
       expense.date.toISOString().slice(0, 10),
-      expense.note,
+      safeCsvText(expense.note),
     ]),
   ];
   const csv = rows.map((row) => row.map(csvCell).join(',')).join('\r\n');
