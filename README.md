@@ -5,7 +5,6 @@ A small full-stack expense tracker. Log expenses, search and filter them, see to
 > Built for the Frigga Cloud Labs Software Developer Intern assessment.
 
 **Repository:** https://github.com/vivekjadhav23/spendwise
-**Demo video:** `<ADD LINK>`
 
 ## Problem it solves
 People lose track of where small daily spends go. SpendWise gives a fast way to record each expense, an instant view of totals per category for any date range, and a CSV export for use in a spreadsheet.
